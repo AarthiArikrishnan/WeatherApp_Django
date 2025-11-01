@@ -1,0 +1,21 @@
+# Python cache files
+*.pyc
+__pycache__/
+
+# Django database
+db.sqlite3
+
+# Static and media files
+/static/
+/media/
+
+# Environment files
+.env
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# System files
+.DS_Store

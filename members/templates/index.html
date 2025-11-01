@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌤 Weather App</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            margin-top: 30px;
+            color: #fff;
+        }
+
+        form {
+            margin: 20px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .weather-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 12px;
+            width: 250px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .weather-card:hover {
+            transform: scale(1.05);
+        }
+
+        .remove-btn {
+            background-color: #ff4d4d;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+            font-size: 12px;
+        }
+
+        .remove-btn:hover {
+            background-color: #e60000;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌤 Weather App</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter City" required>
+        <button type="submit">Add City</button>
+    </form>
+
+    {% if weather_list %}
+    <div class="weather-container">
+        {% for weather in weather_list %}
+        <div class="weather-card">
+            <form method="POST" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="remove_city" value="{{ weather.city }}">
+                <button type="submit" class="remove-btn">X</button>
+            </form>
+            <h3>{{ weather.city }}</h3>
+            <p><strong>Temperature:</strong> {{ weather.temperature }} °C</p>
+            <p><strong>Condition:</strong> {{ weather.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>
+
